@@ -6,11 +6,9 @@ import BrandMark from "../Components/Common/BrandMark";
 //Import Components
 import { Container } from "react-bootstrap";
 import { Link } from "@inertiajs/react";
-import HorizontalLayout from "./HorizontalLayout";
-import TwoColumnLayout from "./TwoColumnLayout";
 import DynamicMenu from "./DynamicMenu";
 
-const Sidebar = ({ layoutType } : any) => {
+const Sidebar = () => {
 
   useEffect(() => {
     var verticalOverlay = document.getElementsByClassName("vertical-overlay");
@@ -62,33 +60,15 @@ const Sidebar = ({ layoutType } : any) => {
             <i className="ri-record-circle-line"></i>
           </button>
         </div>
-        {layoutType === "horizontal" ? (
-          <div id="scrollbar">
-            <Container fluid>
-              <div id="two-column-menu"></div>
-              <ul className="navbar-nav" id="navbar-nav">
-                <HorizontalLayout />
-              </ul>
-            </Container>
-          </div>
-        ) : layoutType === 'twocolumn' ? (
-          <React.Fragment>
-            <TwoColumnLayout layoutType={layoutType} />
-            <div className="sidebar-background"></div>
-          </React.Fragment>
-        ) : (
-          <React.Fragment>
-            <SimpleBar id="scrollbar" className="h-100">
-              <Container fluid>
-                <div id="two-column-menu"></div>
-                <ul className="navbar-nav" id="navbar-nav">
-                  <DynamicMenu />
-                </ul>
-              </Container>
-            </SimpleBar>
-            <div className="sidebar-background"></div>
-          </React.Fragment>
-        )}
+        <SimpleBar id="scrollbar" className="h-100">
+          <Container fluid>
+            <div id="two-column-menu"></div>
+            <ul className="navbar-nav" id="navbar-nav">
+              <DynamicMenu />
+            </ul>
+          </Container>
+        </SimpleBar>
+        <div className="sidebar-background"></div>
       </div>
       <div className="vertical-overlay"></div>
     </React.Fragment>

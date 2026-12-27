@@ -376,6 +376,8 @@ class NotasFiscaisTest extends TestCase
     {
         $nota = $this->nota($this->emitente(), 'autorizada', ['payload' => ['tomador_nome' => '<script>alert(1)</script>']]);
 
+        Http::fake(['*' => Http::response('', 404)]); // o e-mail busca o DANFSE: sem rede nos testes
+
         $html = (new NotaFiscalEmitida($nota))->render();
 
         $this->assertStringNotContainsString('<script>', $html);
