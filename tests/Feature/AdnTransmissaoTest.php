@@ -192,7 +192,8 @@ class AdnTransmissaoTest extends TestCase
         $this->assertCount(2, $enviadas);
 
         $this->assertSame('https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/nfse', $enviadas[0]->url());
-        $this->assertSame('https://sefin.nfse.gov.br/SefinNacional/nfse', $enviadas[1]->url());
+        // Produção está travada no LoteImporter: o pedido também vai para homologação.
+        $this->assertSame('https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/nfse', $enviadas[1]->url());
 
         /** @var Request $primeira */
         $primeira = $enviadas[0];
@@ -200,7 +201,7 @@ class AdnTransmissaoTest extends TestCase
         $xmlEnviado = gzdecode(base64_decode($primeira['dpsXmlGZipB64'], true));
         $this->assertTrue((new XmlSigner)->verificar($xmlEnviado));
         $this->assertStringContainsString('<tpAmb>2</tpAmb>', $xmlEnviado);
-        $this->assertStringContainsString('<tpAmb>1</tpAmb>', gzdecode(base64_decode($enviadas[1]['dpsXmlGZipB64'], true)));
+        $this->assertStringContainsString('<tpAmb>2</tpAmb>', gzdecode(base64_decode($enviadas[1]['dpsXmlGZipB64'], true)));
     }
 
     public function test_a_refusal_rejects_the_nota_with_the_adn_messages(): void

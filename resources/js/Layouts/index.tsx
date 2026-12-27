@@ -5,7 +5,6 @@ import PropTypes from "prop-types";
 import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
-import RightSidebar from '../Components/Common/RightSidebar';
 
 //import actions
 import {
@@ -138,15 +137,12 @@ const Layout = ({children} : any) => {
                     headerClass={headerClass}
                     layoutModeType={layoutModeType}
                     onChangeLayoutMode={onChangeLayoutMode} />
-                <Sidebar
-                    layoutType={layoutType}
-                />
+                <Sidebar />
                 <div className="main-content">
                     {children}
                     <Footer />
                 </div>
             </div>
-            <RightSidebar />
         </React.Fragment>
 
     );

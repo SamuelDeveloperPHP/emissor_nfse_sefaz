@@ -18,7 +18,7 @@ Sistema para escritórios de contabilidade emitirem notas fiscais de serviço (N
 - **Lotes por Excel ou CSV:** há um modelo em Excel (com aba de instruções) e em CSV para baixar. O botão *Conferir* mostra, linha a linha, o que será aceito e avisa de possíveis duplicadas antes de enviar; as linhas rejeitadas voltam em Excel (ou CSV) no mesmo layout, prontas para corrigir e reenviar.
 - **NFS-e avulsa:** formulário para emitir uma nota.
 - **Lotes:** envio de planilha Excel (.xlsx) ou CSV (até 5 MB e 5.000 linhas), processamento em fila e acompanhamento do andamento.
-- **Ambiente de emissão:** por padrão toda emissão sai em **homologação**. O Administrador pode liberar, em Administração > Configurações, a escolha entre homologação e produção a cada lote ou nota; vale para o sistema inteiro.
+- **Ambiente de emissão:** toda emissão sai em **homologação**. A produção está travada no código até a transmissão ser validada em produção restrita.
 - **Painel:** indicadores de emitentes ativos/inativos e de notas por dia, semana, mês e ano (Chart.js com rótulos), além de certificados perto do vencimento.
 - **Treinamento público:** a página `/treinamento` abre sem login e ensina cada tela com passos interativos, uma cena 3D do caminho da nota e simuladores. O diagrama da arquitetura está em [`docs/arquitetura-emissor.svg`](docs/arquitetura-emissor.svg).
 - **Módulos e permissões:** o menu lateral é montado a partir de módulos cadastrados no banco; cada módulo gera as permissões `view`, `create`, `edit` e `delete` (mais ações extras).
